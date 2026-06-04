@@ -1,0 +1,28 @@
+---
+description: Protect artifacts/ directory from accidental agent edits
+alwaysApply: true
+---
+
+# artifacts/ is STRICTLY read-only for the AI agent
+
+The `artifacts/` directory is managed exclusively by the Artifacto plugin.
+
+## Absolute rules — no exceptions
+
+- NEVER create any file inside `artifacts/`
+- NEVER edit or overwrite any file inside `artifacts/`
+- NEVER delete or move any file inside `artifacts/`
+- NEVER reformat, restructure, or rename artifact JSON files
+- NEVER suggest code changes that write to `artifacts/`
+
+These files are updated by the Artifacto plugin only.
+If you modify them, the plugin will overwrite your changes and tracking will break.
+
+## If an artifact seems wrong or outdated
+
+Tell the user exactly this:
+> "The artifact for `<module>` may be outdated.
+> Please click **⟳ Refresh** in the status bar (Artifacto: Quick Refresh),
+> or use Artifacto panel → Regenerate to update it."
+
+Do NOT edit the artifact yourself.

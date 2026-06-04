@@ -1,0 +1,274 @@
+{
+  "name": "artifacto",
+  "displayName": "Artifacto",
+  "description": "Large projects burn through AI token plans fast. Artifacto builds a local project map so agents find the right context without scanning your entire codebase every session.",
+  "version": "0.34.0",
+  "publisher": "OleksandrCherniienko",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "cursor",
+    "context",
+    "artifacts",
+    "llm",
+    "agent",
+    "copilot",
+    "code-map",
+    "semantic"
+  ],
+  "galleryBanner": {
+    "color": "#1a1a2e",
+    "theme": "dark"
+  },
+  "icon": "icon.png",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/artifacto/artifacto"
+  },
+  "bugs": {
+    "url": "https://github.com/artifacto/artifacto/issues"
+  },
+  "homepage": "https://github.com/artifacto/artifacto#readme",
+  "contributes": {
+    "commands": [
+      {
+        "command": "artifacto.init",
+        "title": "Artifacto: Initialize Artifacts",
+        "icon": "$(play)"
+      },
+      {
+        "command": "artifacto.regenerateFile",
+        "title": "Artifacto: Regenerate Artifact for Current File",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "artifacto.regenerateAll",
+        "title": "Artifacto: Regenerate All Artifacts",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "artifacto.aiFillStale",
+        "title": "Artifacto: AI Fill Stale Artifacts",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "artifacto.aiFillSingle",
+        "title": "Artifacto: AI Fill This Artifact",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "artifacto.openArtifact",
+        "title": "Artifacto: Open Artifact",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "artifacto.refresh",
+        "title": "Artifacto: Refresh Panel",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "artifacto.collectHistory",
+        "title": "Artifacto: Collect Git History for Agent",
+        "icon": "$(history)"
+      },
+      {
+        "command": "artifacto.quickRefresh",
+        "title": "Artifacto: Quick Refresh (before task)",
+        "icon": "$(sync~spin)"
+      },
+      {
+        "command": "artifacto.healthCheck",
+        "title": "Artifacto: Health Check",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "artifacto.toggleAutoAgentControl",
+        "title": "Artifacto: Cycle Control (Strong в†’ Basic в†’ Off)",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "artifacto.setAgentControl",
+        "title": "Artifacto: Set Control Level...",
+        "icon": "$(list-selection)"
+      },
+      {
+        "command": "artifacto.openTokenLog",
+        "title": "Artifacto: Open Token Log",
+        "icon": "$(sparkle)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "artifacto",
+          "title": "Artifacto",
+          "icon": "$(symbol-structure)"
+        }
+      ]
+    },
+    "views": {
+      "artifacto": [
+        {
+          "id": "artifactoModules",
+          "name": "Modules",
+          "icon": "$(symbol-structure)"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "artifacto.refresh",
+          "when": "view == artifactoModules",
+          "group": "navigation"
+        },
+        {
+          "command": "artifacto.regenerateAll",
+          "when": "view == artifactoModules",
+          "group": "navigation"
+        },
+        {
+          "command": "artifacto.aiFillStale",
+          "when": "view == artifactoModules",
+          "group": "navigation"
+        },
+        {
+          "command": "artifacto.collectHistory",
+          "when": "view == artifactoModules",
+          "group": "navigation"
+        },
+        {
+          "command": "artifacto.quickRefresh",
+          "when": "view == artifactoModules",
+          "group": "navigation"
+        },
+        {
+          "command": "artifacto.healthCheck",
+          "when": "view == artifactoModules",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "artifacto.openArtifact",
+          "when": "view == artifactoModules && viewItem == module",
+          "group": "inline"
+        },
+        {
+          "command": "artifacto.aiFillSingle",
+          "when": "view == artifactoModules && viewItem == module-stale",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Artifacto",
+      "properties": {
+        "artifacto.aiProvider": {
+          "type": "string",
+          "enum": [
+            "openai",
+            "anthropic",
+            "none"
+          ],
+          "default": "none",
+          "description": "AI provider for auto-filling artifact fields"
+        },
+        "artifacto.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API key for the selected AI provider"
+        },
+        "artifacto.aiModel": {
+          "type": "string",
+          "default": "",
+          "description": "Model to use (e.g. gpt-4o, claude-3-5-sonnet-20241022). Leave empty for default."
+        },
+        "artifacto.autoDetectStale": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically detect stale artifacts when files change"
+        },
+        "artifacto.basicAgentControl": {
+          "type": "boolean",
+          "default": true,
+          "description": "Basic agent control (plan, scope, stop) — artifacto-agent-control.mdc"
+        },
+        "artifacto.strongAgentControl": {
+          "type": "boolean",
+          "default": true,
+          "description": "Strong control (+ READ/TOKENS report) — artifacto-auto-agent-control.mdc"
+        },
+        "artifacto.autoAgentControl": {
+          "type": "boolean",
+          "default": true,
+          "description": "Deprecated alias for strongAgentControl"
+        },
+        "artifacto.autoInitOnOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "On project open: auto-create artifacts/, rules, project_state.json, and sync"
+        },
+        "artifacto.hideArtifactsInExplorer": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hide artifacts/ from explorer and Quick Open search"
+        },
+        "artifacto.ignorePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/artifacts/**",
+            "**/node_modules/**",
+            "**/__pycache__/**",
+            "**/.venv/**",
+            "**/dist/**",
+            "**/build/**",
+            "**/tests/**",
+            "**/test/**",
+            "**/data/reports/**",
+            "**/data/uploads/**",
+            "**/data/exports/**"
+          ],
+          "description": "Glob patterns to ignore when scanning for source files"
+        },
+        "artifacto.artifactsDir": {
+          "type": "string",
+          "default": "artifacts",
+          "description": "Directory where artifacts are stored (relative to workspace root)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "openai": "^4.0.0",
+    "@anthropic-ai/sdk": "^0.24.0"
+  }
+}

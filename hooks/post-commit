@@ -1,0 +1,9 @@
+#!/bin/sh
+# post-commit hook — regenerate artifacts for changed files after each commit
+#
+# Installation:
+#   copy this file to .git/hooks/post-commit
+#   chmod +x .git/hooks/post-commit  (Linux/Mac)
+
+echo "[artifacts] Checking for changed files..."
+python scripts/generate_artifacts.py --changed-only

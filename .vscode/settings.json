@@ -1,0 +1,17 @@
+{
+    "artifacto.licenseKey": "ARTF-TEST-PRO1-A00A",
+    "artifacto.aiProvider": "none",
+    "artifacto.autoDetectStale": true,
+    "files.exclude": {
+        "**/artifacts": true
+    },
+    "search.exclude": {
+        "**/artifacts": true
+    },
+    "files.readonlyInclude": {
+        "**/artifacts": true
+    },
+    "artifacto.autoAgentControl": false,
+    "artifacto.basicAgentControl": true,
+    "artifacto.strongAgentControl": false
+}

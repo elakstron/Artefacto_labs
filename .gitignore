@@ -1,0 +1,12 @@
+node_modules/
+out/
+*.vsix
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Artifacto — generated semantic artifacts
+artifacts/

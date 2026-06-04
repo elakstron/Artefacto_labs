@@ -1,0 +1,38 @@
+---
+description: Artifact workflow — editing and regeneration reminders
+globs: **/*.py, **/*.ts, **/*.js, **/*.go, **/*.rs, **/*.java
+alwaysApply: false
+---
+
+# Artifact Workflow When Editing Code
+
+## When You Edit a File
+
+After making changes to a module that has an artifact:
+1. Note which artifact may be affected
+2. At end of task — remind: "Artifact for `<module>` may need regeneration"
+
+## Signs an Artifact Is Stale
+
+- Function signatures changed
+- New dependencies added or removed
+- Module was renamed or split
+- Entry point changed
+
+## Regeneration Commands
+
+```bash
+# Regenerate single module artifact
+python scripts/generate_artifacts.py --file src/module.py
+
+# Regenerate all artifacts (full scan)
+python scripts/generate_artifacts.py --all
+
+# Initialize artifacts for new project
+python scripts/init_artifacts.py
+```
+
+## After Regeneration
+
+Verify that `artifacts/_index.md` still reflects the current architecture.
+If modules were added or removed — update the index.

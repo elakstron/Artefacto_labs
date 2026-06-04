@@ -1,0 +1,15 @@
+.vscode/**
+.vscode-test/**
+src/**
+hooks/**
+artifacts/**
+.cursor/**
+node_modules/**
+out/maps/**
+**/*.map
+**/*.ts
+!out/**
+.gitignore
+.eslintrc.json
+tsconfig.json
+README.md

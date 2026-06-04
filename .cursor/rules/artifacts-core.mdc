@@ -1,0 +1,64 @@
+---
+description: Artifacto — semantic context for AI agent
+alwaysApply: true
+---
+
+# MANDATORY: Read artifacts before doing anything
+
+This project uses **Artifacto** semantic artifacts.
+These files exist specifically so you don't have to grep or guess.
+
+## ⛔ HARD STOP — before ANY response to the user
+
+If `artifacts/_index.md` exists and you have NOT read it this session:
+**STOP. Read it now. Then continue.**
+
+Do NOT answer, do NOT write code, do NOT grep files until you have read `artifacts/_index.md`.
+This takes ~1 second and prevents hours of wasted work.
+
+## What to read and when
+
+### Every session — always
+
+1. Read `artifacts/_index.md` — stack, entry point, critical modules, direction, what to avoid
+2. Read `artifacts/.changes.jsonl` (last 10 lines) — what files changed recently
+   - This tells you which artifacts were just updated and what the agent worked on last
+3. If `artifacts/trajectory.md` exists — read it (project roadmap)
+
+### Before editing a file — always
+
+Read `artifacts/modules/<filename>.json` if it exists. In order:
+
+1. `dont_touch` — DO NOT change these. Non-negotiable.
+2. `why` — intentional patterns. Do NOT "fix" them.
+3. `known_risks` — warn user before touching anything listed here.
+4. `changelog[0].next` — align your work with the intended next step.
+5. `stale: true` → artifact may be outdated, verify against source.
+
+## Contour — how much to read per task
+
+**Fast** (bug fix, small edit): _index.md + artifact of the file you'll touch
+
+**Deep** (new feature, refactor): also read artifacts of all `dependencies`
+listed in the target module's artifact, plus artifacts of `critical_modules`
+
+Do NOT load ALL artifacts — only what the task needs.
+
+## Before planning — Quick Refresh
+
+Remind the user: "Click **⟳ Refresh** in the status bar before we start —
+it updates only files that changed since last session (fast, log-driven)."
+
+## Artifact trust order
+
+1. `trajectory.md` — overrides everything
+2. `dont_touch` + `why` — overrides your judgment
+3. `changelog[0].next` — guides next step
+4. `.changes.jsonl` — shows what changed since last session
+5. Source file — ground truth for actual behavior
+
+## artifacts/ folder is READ-ONLY for you
+
+You MUST NOT create, edit, move, rename, or delete any file inside `artifacts/`.
+Exception: you may READ `.changes.jsonl` for context — but never write to it.
+If an artifact seems wrong: tell the user to click ⟳ Refresh or use Artifacto panel.
